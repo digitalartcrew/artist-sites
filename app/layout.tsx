@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Artist Sites — Website Builder for Musicians',
-  description: 'Create a beautiful artist website in minutes. Free to start.',
+  title: 'Link Stage — AI Landing Page Designer for Music Artists',
+  description: 'Create a stunning artist landing page in minutes with AI. Free to start.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

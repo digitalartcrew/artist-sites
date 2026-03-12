@@ -3,29 +3,29 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 const ACCOUNTS: Record<string, { id: string; name: string; slug: string; color: string; password: string }> = {
-  'preacher@artistsites.com': {
+  'preacher@linkstage.app': {
     id: 'preacher-bishop-test', name: 'Preacher Bishop',
     slug: 'preacher-bishop', color: '#C41E3A', password: 'bishop123',
   },
-  'gaitta@artistsites.com': {
+  'gaitta@linkstage.app': {
     id: 'gaitta-test', name: 'Gaitta',
     slug: 'gaitta', color: '#C9A84C', password: 'gaitta123',
   },
-  'valentino@artistsites.com': {
+  'valentino@linkstage.app': {
     id: 'valentino-test', name: 'Valentino',
     slug: 'valentino', color: '#D4AF37', password: 'tino123',
   },
-  'richloyal@artistsites.com': {
+  'richloyal@linkstage.app': {
     id: 'rich-loyal-test', name: 'Rich & Loyal',
     slug: 'rich-and-loyal', color: '#C41E3A', password: 'loyal123',
   },
 };
 
 const TEST_CREDS = [
-  { name: 'Preacher Bishop', email: 'preacher@artistsites.com', password: 'bishop123', color: '#C41E3A' },
-  { name: 'Gaitta',          email: 'gaitta@artistsites.com',   password: 'gaitta123', color: '#C9A84C' },
-  { name: 'Valentino',       email: 'valentino@artistsites.com', password: 'tino123',  color: '#D4AF37' },
-  { name: 'Rich & Loyal',    email: 'richloyal@artistsites.com', password: 'loyal123', color: '#C41E3A' },
+  { name: 'Preacher Bishop', email: 'preacher@linkstage.app', password: 'bishop123', color: '#C41E3A' },
+  { name: 'Gaitta',          email: 'gaitta@linkstage.app',   password: 'gaitta123', color: '#C9A84C' },
+  { name: 'Valentino',       email: 'valentino@linkstage.app', password: 'tino123',  color: '#D4AF37' },
+  { name: 'Rich & Loyal',    email: 'richloyal@linkstage.app', password: 'loyal123', color: '#C41E3A' },
 ];
 
 export default function LoginPage() {
@@ -60,7 +60,7 @@ export default function LoginPage() {
 
         {/* Header */}
         <div className="text-center">
-          <p className="text-xs font-bold tracking-widest uppercase text-red-500 mb-2">Artist Sites</p>
+          <p className="text-xs font-bold tracking-widest uppercase text-red-500 mb-2">Link Stage</p>
           <h1 className="text-3xl font-black uppercase tracking-tight">Sign In</h1>
           <p className="text-zinc-500 text-sm mt-2">Access your artist dashboard</p>
         </div>

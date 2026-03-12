@@ -18,42 +18,50 @@ const DEFAULT_CONFIGS: Record<string, Partial<SiteConfig>> = {
   'preacher-bishop-test': {
     name: 'Preacher Bishop', tagline: 'Straight from the BX — no frills, just bars.',
     genre: 'Hip-Hop', location: 'The Bronx, NY',
-    appleMusicUrl: 'https://music.apple.com/us/artist/preacher-bishop/1001243712',
-    itunesArtistId: '1001243712', accentColor: '#C41E3A', fontChoice: 'oswald',
+    accentColor: '#C41E3A', fontChoice: 'oswald',
     bio: 'Preacher Bishop is a Bronx-bred MC who has spent over a decade grinding through the independent scene.\n\nHis sound is raw and unfiltered — hip-hop in its purest form.',
-    tickerItems: ['Preacher Bishop', 'The Bronx', 'UNDENIABLE', 'Hip-Hop', 'New York City'],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [{ title: 'Latest Video', url: 'https://www.youtube.com/results?search_query=preacher+bishop+bronx' }],
-    staticAlbums: [],
+    links: [
+      { id: 'pb-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/preacher-bishop/1001243712' },
+      { id: 'pb-2', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=preacher+bishop+bronx' },
+      { id: 'pb-3', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
+    ],
+    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
   },
   'gaitta-test': {
     name: 'Gaitta', tagline: 'Sound without borders.',
     genre: 'R&B / Soul', location: 'New York, NY',
-    appleMusicUrl: 'https://music.apple.com/us/artist/gaitta/200728658',
-    itunesArtistId: '200728658', accentColor: '#C9A84C', fontChoice: 'bebas',
+    accentColor: '#C9A84C', fontChoice: 'bebas',
     bio: 'Gaitta is a recording artist whose music transcends genre.\n\nDrawing from R&B, soul, and Afrobeat influences, his sound tells stories of travel, growth, and identity.',
-    tickerItems: ['Gaitta', 'R&B', 'Soul', 'New York', 'Sound Without Borders'],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [],
-    staticAlbums: [],
+    links: [
+      { id: 'ga-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/gaitta/200728658' },
+      { id: 'ga-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
+      { id: 'ga-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=gaitta+music' },
+    ],
+    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
   },
   'valentino-test': {
     name: 'Valentino', tagline: 'Good Energy. Every Time.',
     genre: 'Hip-Hop / Rap', location: 'New York, NY',
-    appleMusicUrl: 'https://music.apple.com/us/artist/valentino',
-    itunesArtistId: '', accentColor: '#D4AF37', fontChoice: 'oswald',
+    accentColor: '#D4AF37', fontChoice: 'oswald',
     bio: 'Valentino is a New York-based rapper bringing good energy to every room.\n\nWith projects like Tino Brown and a growing catalog, Valentino is one to watch.',
-    tickerItems: ['Valentino', 'Good Energy', 'Hip-Hop', 'New York', 'Tino Brown'],
-    staticAlbums: [{ title: 'Tino Brown', year: '2024', url: '', artworkUrl: '' }],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [],
+    links: [
+      { id: 'val-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/valentino' },
+      { id: 'val-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
+      { id: 'val-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=valentino+good+energy' },
+    ],
+    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
   },
   'rich-loyal-test': {
     name: 'Rich & Loyal', tagline: 'The Label. The Movement. The Sound.',
     genre: 'Hip-Hop', location: 'New York, NY',
-    appleMusicUrl: '', itunesArtistId: '',
     accentColor: '#C41E3A', secondaryColor: '#D4AF37', fontChoice: 'oswald',
     bio: 'Rich & Loyal is an independent hip-hop label out of New York City, home to Rich Mo and Preacher Bishop.\n\nFounded on the principles of loyalty and authenticity.',
-    tickerItems: ['Rich & Loyal', 'The Label', 'Hip-Hop', 'New York', 'Rich Mo', 'Preacher Bishop'],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [],
-    staticAlbums: [],
+    links: [
+      { id: 'rl-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/rich-loyal' },
+      { id: 'rl-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
+      { id: 'rl-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=rich+and+loyal+hiphop' },
+    ],
+    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
   },
 };
 
@@ -126,13 +134,13 @@ export default function DashboardPage() {
       {/* Header */}
       <header className="border-b border-zinc-800 px-6 py-4 flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-black tracking-widest uppercase">Artist Sites</h1>
-          <p className="text-xs text-zinc-500">Website builder for musicians</p>
+          <h1 className="text-lg font-black tracking-widest uppercase">Link Stage</h1>
+          <p className="text-xs text-zinc-500">AI landing pages for music artists</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
             <p className="text-sm font-semibold">{session.name}</p>
-            <p className="text-xs text-zinc-500">{session.slug}.artistsites.com</p>
+            <p className="text-xs text-zinc-500">{session.slug}.linkstage.app</p>
           </div>
           <span className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: session.color }} />
           <button
@@ -155,7 +163,7 @@ export default function DashboardPage() {
                 <div>
                   <p className="font-black text-lg">{config.name}</p>
                   <p className="text-xs text-zinc-500">
-                    {session.slug}.artistsites.com
+                    {session.slug}.linkstage.app
                     {' · '}
                     <span style={{ color: session.color }}>{config.genre}</span>
                     {' · '}{config.location}
@@ -266,7 +274,7 @@ function DomainTab({ slug }: { slug: string }) {
       <CardContent className="space-y-4">
         <div className="p-3 rounded-lg bg-zinc-800 text-sm">
           <span className="text-zinc-400">Free subdomain: </span>
-          <span className="font-mono text-white">{slug}.artistsites.com</span>
+          <span className="font-mono text-white">{slug}.linkstage.app</span>
           <Badge className="ml-2 bg-green-700 text-white text-xs">Active</Badge>
         </div>
         <Separator className="bg-zinc-800" />

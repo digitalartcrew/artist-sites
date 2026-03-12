@@ -15,6 +15,13 @@ export interface CustomSection {
   body: string;
 }
 
+export interface ArtistLink {
+  id: string;
+  platform: string;
+  label: string;
+  url: string;
+}
+
 export interface SiteConfig {
   // Identity
   artistId: string;
@@ -28,6 +35,9 @@ export interface SiteConfig {
   logoUrl: string;
   heroImageUrl: string;
   galleryImages: string[];
+
+  // Link-in-bio links
+  links: ArtistLink[];
 
   // Music
   appleMusicUrl: string;
