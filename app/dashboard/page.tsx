@@ -10,60 +10,7 @@ import { Toaster } from '@/components/ui/sonner';
 import SiteEditor from '@/components/editor/SiteEditor';
 import UpdatePrompt from '@/components/update-prompt/UpdatePrompt';
 import type { SiteConfig } from '@/lib/types';
-
-// Artists that have pre-built HTML files on disk (served via /api/preview)
-const HAS_PREVIEW_FILE = new Set(['preacher-bishop', 'valentino', 'rich-and-loyal']);
-
-const DEFAULT_CONFIGS: Record<string, Partial<SiteConfig>> = {
-  'preacher-bishop-test': {
-    name: 'Preacher Bishop', tagline: 'Straight from the BX — no frills, just bars.',
-    genre: 'Hip-Hop', location: 'The Bronx, NY',
-    accentColor: '#C41E3A', fontChoice: 'oswald',
-    bio: 'Preacher Bishop is a Bronx-bred MC who has spent over a decade grinding through the independent scene.\n\nHis sound is raw and unfiltered — hip-hop in its purest form.',
-    links: [
-      { id: 'pb-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/preacher-bishop/1001243712' },
-      { id: 'pb-2', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=preacher+bishop+bronx' },
-      { id: 'pb-3', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
-    ],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
-  },
-  'gaitta-test': {
-    name: 'Gaitta', tagline: 'Sound without borders.',
-    genre: 'R&B / Soul', location: 'New York, NY',
-    accentColor: '#C9A84C', fontChoice: 'bebas',
-    bio: 'Gaitta is a recording artist whose music transcends genre.\n\nDrawing from R&B, soul, and Afrobeat influences, his sound tells stories of travel, growth, and identity.',
-    links: [
-      { id: 'ga-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/gaitta/200728658' },
-      { id: 'ga-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
-      { id: 'ga-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=gaitta+music' },
-    ],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
-  },
-  'valentino-test': {
-    name: 'Valentino', tagline: 'Good Energy. Every Time.',
-    genre: 'Hip-Hop / Rap', location: 'New York, NY',
-    accentColor: '#D4AF37', fontChoice: 'oswald',
-    bio: 'Valentino is a New York-based rapper bringing good energy to every room.\n\nWith projects like Tino Brown and a growing catalog, Valentino is one to watch.',
-    links: [
-      { id: 'val-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/valentino' },
-      { id: 'val-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
-      { id: 'val-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=valentino+good+energy' },
-    ],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
-  },
-  'rich-loyal-test': {
-    name: 'Rich & Loyal', tagline: 'The Label. The Movement. The Sound.',
-    genre: 'Hip-Hop', location: 'New York, NY',
-    accentColor: '#C41E3A', secondaryColor: '#D4AF37', fontChoice: 'oswald',
-    bio: 'Rich & Loyal is an independent hip-hop label out of New York City, home to Rich Mo and Preacher Bishop.\n\nFounded on the principles of loyalty and authenticity.',
-    links: [
-      { id: 'rl-1', platform: 'apple-music', label: 'Stream on Apple Music', url: 'https://music.apple.com/us/artist/rich-loyal' },
-      { id: 'rl-2', platform: 'instagram',   label: 'Follow on Instagram',   url: 'https://instagram.com' },
-      { id: 'rl-3', platform: 'youtube',     label: 'Watch on YouTube',      url: 'https://www.youtube.com/results?search_query=rich+and+loyal+hiphop' },
-    ],
-    tourDates: [], customSections: [], galleryImages: [], videoLinks: [], staticAlbums: [],
-  },
-};
+import { DEFAULT_CONFIGS } from '@/lib/defaults';
 
 interface Session {
   id: string;
@@ -94,19 +41,6 @@ export default function DashboardPage() {
   const handlePreview = async () => {
     if (!session) return;
     setLoadingPreview(true);
-
-    // Use the pre-built HTML file if it exists for this artist
-    if (HAS_PREVIEW_FILE.has(session.slug)) {
-      const res = await fetch(`/api/preview?slug=${session.slug}`);
-      if (res.ok) {
-        setPreviewHtml(await res.text());
-        setShowPreview(true);
-        setLoadingPreview(false);
-        return;
-      }
-    }
-
-    // Fall back to generating from current config (e.g. Gaitta)
     const res = await fetch('/api/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -179,8 +113,12 @@ export default function DashboardPage() {
                   >
                     {loadingPreview ? 'Loading…' : 'Preview'}
                   </Button>
-                  <Button size="sm" className="bg-white text-black hover:bg-zinc-200 font-bold">
-                    Share Site
+                  <Button
+                    size="sm"
+                    className="bg-white text-black hover:bg-zinc-200 font-bold"
+                    onClick={() => window.open(`/${session.slug}`, '_blank')}
+                  >
+                    Open Live Page ↗
                   </Button>
                 </div>
               </CardContent>
