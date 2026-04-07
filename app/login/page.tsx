@@ -85,26 +85,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Test accounts */}
-        <div className="border border-zinc-800 rounded-xl p-5 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Test Accounts — click to fill</p>
-          {TEST_CREDS.map(c => (
-            <button
-              key={c.email}
-              onClick={() => fillCreds(c.email, c.password)}
-              className="w-full text-left px-4 py-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 transition-colors border border-zinc-800 hover:border-zinc-700"
-            >
-              <div className="flex items-center gap-2 mb-1">
-                <span className="inline-block w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
-                <span className="font-bold text-sm">{c.name}</span>
-              </div>
-              <div className="text-xs text-zinc-500 pl-4 space-y-0.5">
-                <div>{c.email}</div>
-                <div>Password: <span className="font-mono text-zinc-400">{c.password}</span></div>
-              </div>
-            </button>
-          ))}
-        </div>
+  
       </div>
     </main>
   );
