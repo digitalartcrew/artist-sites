@@ -3,29 +3,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 const ACCOUNTS: Record<string, { id: string; name: string; slug: string; color: string; password: string }> = {
-  'preacher@linkstage.app': {
-    id: 'preacher-bishop-test', name: 'Preacher Bishop',
-    slug: 'preacher-bishop', color: '#C41E3A', password: 'bishop123',
-  },
-  'gaitta@linkstage.app': {
-    id: 'gaitta-test', name: 'Gaitta',
-    slug: 'gaitta', color: '#C9A84C', password: 'gaitta123',
-  },
-  'valentino@linkstage.app': {
-    id: 'valentino-test', name: 'Valentino',
-    slug: 'valentino', color: '#D4AF37', password: 'tino123',
-  },
-  'richloyal@linkstage.app': {
-    id: 'rich-loyal-test', name: 'Rich & Loyal',
-    slug: 'rich-and-loyal', color: '#C41E3A', password: 'loyal123',
+  'ricjilla@linkstage.app': {
+    id: 'ric-jilla-test', name: 'Ric Jilla',
+    slug: 'ric-jilla', color: '#9E1B32', password: 'jilla123',
   },
 };
 
 const TEST_CREDS = [
-  { name: 'Preacher Bishop', email: 'preacher@linkstage.app', password: 'bishop123', color: '#C41E3A' },
-  { name: 'Gaitta',          email: 'gaitta@linkstage.app',   password: 'gaitta123', color: '#C9A84C' },
-  { name: 'Valentino',       email: 'valentino@linkstage.app', password: 'tino123',  color: '#D4AF37' },
-  { name: 'Rich & Loyal',    email: 'richloyal@linkstage.app', password: 'loyal123', color: '#C41E3A' },
+  { name: 'Ric Jilla', email: 'ricjilla@linkstage.app', password: 'jilla123', color: '#9E1B32' },
 ];
 
 export default function LoginPage() {

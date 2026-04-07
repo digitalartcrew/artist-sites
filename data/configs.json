@@ -44,5 +44,51 @@
     "contactPhone": "",
     "bookingEmail": "",
     "pressEmail": ""
+  },
+  "ric-jilla-test": {
+    "artistId": "ric-jilla-test",
+    "name": "Ric Jilla",
+    "slug": "ric-jilla",
+    "tagline": "The Pride of Indiana.",
+    "genre": "Hip-Hop / Rap",
+    "location": "Indiana",
+    "accentColor": "#9E1B32",
+    "secondaryColor": "#C9A84C",
+    "fontChoice": "bebas",
+    "logoUrl": "",
+    "heroImageUrl": "",
+    "bio": "One of the first rappers from Indiana to appear on BET, Ric Jilla has built a legacy that spans music, media, and community. His catalog is a testament to resilience — real stories, real sound.\n\nFounded the Brother Jill Foundation, giving back to the community that made him.",
+    "links": [
+      {
+        "id": "rj-1",
+        "platform": "apple-music",
+        "label": "Stream on Apple Music",
+        "url": "https://music.apple.com/us/artist/ric-jilla/412440938"
+      },
+      {
+        "id": "rj-2",
+        "platform": "website",
+        "label": "Official Website",
+        "url": "https://digitalartcrew.github.io/ric-jilla-web/"
+      },
+      {
+        "id": "rj-3",
+        "platform": "youtube",
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/results?search_query=Ric+Jilla+rapper"
+      }
+    ],
+    "galleryImages": [],
+    "videoLinks": [],
+    "staticAlbums": [],
+    "tourDates": [],
+    "customSections": [],
+    "tickerItems": ["Ric Jilla", "Pride of Indiana", "BET", "Hip-Hop", "Brother Jill Foundation", "Indiana"],
+    "appleMusicUrl": "https://music.apple.com/us/artist/ric-jilla/412440938",
+    "itunesArtistId": "412440938",
+    "contactEmail": "",
+    "contactPhone": "",
+    "bookingEmail": "",
+    "pressEmail": ""
   }
 }

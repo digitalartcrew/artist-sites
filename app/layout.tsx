@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Link Stage — AI Landing Page Designer for Music Artists',
-  description: 'Create a stunning artist landing page in minutes with AI. Free to start.',
+  title: 'LinkStage — The Artist Commerce Platform',
+  description: 'One link. Every revenue stream. Streams, merch, tickets, and direct sales — all staged for your fans.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

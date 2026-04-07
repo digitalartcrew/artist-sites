@@ -1,4 +1,4 @@
--- ── Seed: 4 Test Artist Accounts ─────────────────────────────────────────────
+-- ── Seed: 5 Test Artist Accounts ─────────────────────────────────────────────
 -- These use a shared dev user ID. Replace with real user IDs after sign-up.
 -- To use: run this after creating a user with email dev@artistsites.com
 
@@ -9,6 +9,7 @@ declare
   ga_id    uuid := uuid_generate_v4();
   val_id   uuid := uuid_generate_v4();
   ral_id   uuid := uuid_generate_v4();
+  rj_id    uuid := uuid_generate_v4();
 begin
 
 -- ── Preacher Bishop ──────────────────────────────────────────────────────────
@@ -124,5 +125,34 @@ insert into deployments (artist_id, subdomain, status)
 
 insert into subscriptions (artist_id, plan, status)
   values (ral_id, 'free', 'active');
+
+-- ── Ric Jilla ────────────────────────────────────────────────────────────────
+insert into artists (id, user_id, name, slug) values
+  (rj_id, dev_user_id, 'Ric Jilla', 'ric-jilla');
+
+insert into site_configs (artist_id, name, tagline, genre, location,
+  apple_music_url, itunes_artist_id, accent_color, secondary_color, font_choice,
+  bio, ticker_items, video_links)
+values (
+  rj_id,
+  'Ric Jilla',
+  'The Pride of Indiana.',
+  'Hip-Hop / Rap',
+  'Indiana',
+  'https://music.apple.com/us/artist/ric-jilla/412440938',
+  '412440938',
+  '#9E1B32',
+  '#C9A84C',
+  'bebas',
+  E'One of the first rappers from Indiana to appear on BET, Ric Jilla has built a legacy that spans music, media, and community. His catalog is a testament to resilience — real stories, real sound.\n\nFounded the Brother Jill Foundation, giving back to the community that made him.',
+  ARRAY['Ric Jilla', 'Pride of Indiana', 'BET', 'Hip-Hop', 'Brother Jill Foundation', 'Indiana'],
+  '[{"title":"Official Website","url":"https://digitalartcrew.github.io/ric-jilla-web/"},{"title":"Watch on YouTube","url":"https://www.youtube.com/results?search_query=Ric+Jilla+rapper"}]'
+);
+
+insert into deployments (artist_id, subdomain, status)
+  values (rj_id, 'ric-jilla', 'pending');
+
+insert into subscriptions (artist_id, plan, status)
+  values (rj_id, 'free', 'active');
 
 end $$;
