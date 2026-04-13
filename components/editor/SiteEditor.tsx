@@ -17,13 +17,16 @@ interface Props {
 }
 
 const ACCENT_PRESETS = [
-  { label: 'Red',    value: '#C41E3A' },
-  { label: 'Gold',   value: '#D4AF37' },
-  { label: 'Amber',  value: '#C9A84C' },
-  { label: 'Blue',   value: '#0066FF' },
-  { label: 'Green',  value: '#00C896' },
-  { label: 'Purple', value: '#9333EA' },
-  { label: 'White',  value: '#FFFFFF' },
+  { label: 'Rose',      value: '#C4768A' },
+  { label: 'Mauve',     value: '#C48EAC' },
+  { label: 'Champagne', value: '#C9A070' },
+  { label: 'Wine',      value: '#8B2252' },
+  { label: 'Red',       value: '#C41E3A' },
+  { label: 'Gold',      value: '#D4AF37' },
+  { label: 'Purple',    value: '#9333EA' },
+  { label: 'Blue',      value: '#0066FF' },
+  { label: 'Green',     value: '#00C896' },
+  { label: 'White',     value: '#FFFFFF' },
 ];
 
 const PLATFORMS = [
@@ -348,17 +351,24 @@ export default function SiteEditor({ artistId, initial, onSaved }: Props) {
           <Separator className="bg-zinc-800" />
 
           <Field label="Heading Font">
-            <div className="flex gap-3">
-              {(['oswald', 'bebas'] as const).map(f => (
+            <div className="flex gap-2 flex-wrap">
+              {([
+                { value: 'cormorant', label: 'Cormorant', hint: 'Elegant / R&B' },
+                { value: 'playfair',  label: 'Playfair',  hint: 'Editorial'     },
+                { value: 'oswald',    label: 'Oswald',    hint: 'Bold / Hip-Hop' },
+                { value: 'bebas',     label: 'Bebas',     hint: 'Impact'        },
+              ] as const).map(f => (
                 <button
-                  key={f}
-                  onClick={() => set('fontChoice', f)}
-                  className={`px-4 py-2 rounded border text-sm font-bold transition-colors ${cfg.fontChoice === f ? 'border-white bg-white text-black' : 'border-zinc-700 text-zinc-400 hover:border-white hover:text-white'}`}
+                  key={f.value}
+                  onClick={() => set('fontChoice', f.value)}
+                  title={f.hint}
+                  className={`px-3 py-2 rounded border text-xs font-bold transition-colors ${cfg.fontChoice === f.value ? 'border-white bg-white text-black' : 'border-zinc-700 text-zinc-400 hover:border-white hover:text-white'}`}
                 >
-                  {f === 'oswald' ? 'OSWALD' : 'BEBAS NEUE'}
+                  {f.label}
                 </button>
               ))}
             </div>
+            <p className="text-xs text-zinc-500 mt-1">Hover a font to see its style.</p>
           </Field>
         </TabsContent>
       </Tabs>

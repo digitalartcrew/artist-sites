@@ -7,10 +7,15 @@ const ACCOUNTS: Record<string, { id: string; name: string; slug: string; color: 
     id: 'ric-jilla-test', name: 'Ric Jilla',
     slug: 'ric-jilla', color: '#9E1B32', password: 'jilla123',
   },
+  'jhonni@linkstage.app': {
+    id: 'iamjhonni-test', name: 'Jhonni Blaze',
+    slug: 'iamjhonni', color: '#C4768A', password: 'jhonni123',
+  },
 };
 
 const TEST_CREDS = [
-  { name: 'Ric Jilla', email: 'ricjilla@linkstage.app', password: 'jilla123', color: '#9E1B32' },
+  { name: 'Ric Jilla',    email: 'ricjilla@linkstage.app', password: 'jilla123',  color: '#9E1B32' },
+  { name: 'Jhonni Blaze', email: 'jhonni@linkstage.app',   password: 'jhonni123', color: '#C4768A' },
 ];
 
 export default function LoginPage() {

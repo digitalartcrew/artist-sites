@@ -59,7 +59,7 @@ export interface SiteConfig {
   // Branding
   accentColor: string;
   secondaryColor: string;
-  fontChoice: 'oswald' | 'bebas';
+  fontChoice: 'oswald' | 'bebas' | 'cormorant' | 'playfair';
 
   // Dynamic content
   tickerItems: string[];
