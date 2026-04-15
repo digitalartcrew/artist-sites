@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, Zap } from 'lucide-react';
+import PasswordGate from '@/components/PasswordGate';
 
 export default function HomePage() {
   return (
+    <PasswordGate>
     <main className="min-h-screen bg-black text-white overflow-x-hidden">
 
       {/* ── Nav ── */}
@@ -354,6 +356,7 @@ export default function HomePage() {
         </div>
       </footer>
     </main>
+    </PasswordGate>
   );
 }
 
