@@ -9,6 +9,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Toaster } from '@/components/ui/sonner';
 import SiteEditor from '@/components/editor/SiteEditor';
 import UpdatePrompt from '@/components/update-prompt/UpdatePrompt';
+import CmsEditor from '@/components/cms/CmsEditor';
+import ProjectPipeline from '@/components/project/ProjectPipeline';
+import AppBuildsTab from '@/components/app-builds/AppBuildsTab';
+import DesignStudio from '@/components/design/DesignStudio';
+import ConsultationTab from '@/components/consult/ConsultationTab';
 import type { SiteConfig } from '@/lib/types';
 import { DEFAULT_CONFIGS } from '@/lib/defaults';
 
@@ -125,11 +130,16 @@ export default function DashboardPage() {
             </Card>
 
             <Tabs defaultValue="edit">
-              <TabsList className="bg-zinc-900 border border-zinc-800">
+              <TabsList className="bg-zinc-900 border border-zinc-800 flex-wrap h-auto gap-1 p-1">
                 <TabsTrigger value="edit">Edit Site</TabsTrigger>
                 <TabsTrigger value="update">AI Update</TabsTrigger>
                 <TabsTrigger value="domain">Domain</TabsTrigger>
                 <TabsTrigger value="billing">Hosting</TabsTrigger>
+                <TabsTrigger value="cms">Content</TabsTrigger>
+                <TabsTrigger value="design">Design Studio</TabsTrigger>
+                <TabsTrigger value="app">App Builds</TabsTrigger>
+                <TabsTrigger value="project">Project</TabsTrigger>
+                <TabsTrigger value="consult">Consultation</TabsTrigger>
               </TabsList>
 
               <TabsContent value="edit" className="mt-4">
@@ -161,6 +171,26 @@ export default function DashboardPage() {
 
               <TabsContent value="billing" className="mt-4">
                 <BillingTab />
+              </TabsContent>
+
+              <TabsContent value="cms" className="mt-4">
+                <CmsEditor artistId={session.id} />
+              </TabsContent>
+
+              <TabsContent value="design" className="mt-4">
+                <DesignStudio artistId={session.id} config={config} />
+              </TabsContent>
+
+              <TabsContent value="app" className="mt-4">
+                <AppBuildsTab artistId={session.id} />
+              </TabsContent>
+
+              <TabsContent value="project" className="mt-4">
+                <ProjectPipeline artistId={session.id} />
+              </TabsContent>
+
+              <TabsContent value="consult" className="mt-4">
+                <ConsultationTab artistId={session.id} session={session} />
               </TabsContent>
             </Tabs>
           </div>
